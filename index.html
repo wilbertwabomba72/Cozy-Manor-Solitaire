@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cozy Manor Solitaire</title>
+  <meta name="description" content="Cozy Manor Solitaire is a calm offline Klondike card game with 50 handcrafted levels, helpful hints, and a warm, readable layout.">
+  <style>
+    :root {
+      --cream: #f7f1e6;
+      --cream-strong: #efe4d1;
+      --green: #2f7f4a;
+      --green-soft: #89b678;
+      --brown: #2f2319;
+      --brown-soft: #7b604a;
+      --gold: #e2ad41;
+      --card: rgba(255, 255, 255, 0.82);
+      --shadow: 0 24px 60px rgba(49, 36, 25, 0.12);
+      --radius-xl: 36px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--brown);
+      background:
+        radial-gradient(circle at top center, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 34%),
+        linear-gradient(180deg, #fcfaf5 0%, var(--cream) 48%, #f3ead8 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand-pill,
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-pill);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-pill {
+      color: var(--green);
+      background: #dbe8cf;
+    }
+
+    .link-pill {
+      color: #fff;
+      background: #8a6a4e;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .hero-copy h1,
+    .section-title,
+    .feature-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .eyebrow {
+      color: var(--brown-soft);
+      font-size: 20px;
+      letter-spacing: 0.03em;
+      margin: 0 0 16px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 18px;
+      font-size: clamp(48px, 8vw, 76px);
+      line-height: 0.95;
+    }
+
+    .hero-copy p {
+      margin: 0 0 24px;
+      color: var(--brown-soft);
+      font-size: 20px;
+      line-height: 1.65;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .action {
+      border-radius: var(--radius-pill);
+      padding: 14px 22px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .action.primary {
+      color: #fff;
+      background: var(--gold);
+    }
+
+    .action.secondary {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .hero-shot {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(112, 147, 99, 0.18);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .hero-shot img,
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+
+    .summary-card,
+    .feature-card,
+    .gallery-card {
+      background: var(--card);
+      border: 1px solid rgba(122, 96, 74, 0.12);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .summary-card {
+      padding: 26px 24px;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .summary-card span {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-bottom: 54px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1;
+    }
+
+    .section-intro {
+      margin: 0 0 24px;
+      color: var(--brown-soft);
+      font-size: 19px;
+      line-height: 1.6;
+      max-width: 62ch;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 26px 24px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--brown-soft);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 20px;
+    }
+
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      padding: 18px;
+    }
+
+    .gallery-card h4 {
+      margin: 14px 0 8px;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .gallery-card p {
+      margin: 0;
+      color: var(--brown-soft);
+      line-height: 1.55;
+    }
+
+    .footer {
+      padding-top: 12px;
+      color: var(--brown-soft);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .summary,
+      .features,
+      .gallery-row {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <span class="brand-pill">Cozy Manor Solitaire</span>
+      <a class="link-pill" href="privacy.html">Privacy Policy</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Classic cards, gentle pace</p>
+        <h1>Calm offline solitaire for quiet everyday play.</h1>
+        <p>
+          Cozy Manor Solitaire brings a warm, readable Klondike experience to iPhone and iPad.
+          Move through 50 handcrafted levels, enjoy helpful hints, and settle into a peaceful
+          card table you can open anytime, anywhere.
+        </p>
+        <div class="hero-actions">
+          <span class="action primary">50 handcrafted levels</span>
+          <span class="action secondary">Fully offline play</span>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <img src="appstore/iphone65/03-classic-klondike-controls.png" alt="Cozy Manor Solitaire gameplay screenshot">
+      </div>
+    </section>
+
+    <section class="summary">
+      <article class="summary-card">
+        <strong>Mode</strong>
+        <span>Classic Klondike</span>
+      </article>
+      <article class="summary-card">
+        <strong>Content</strong>
+        <span>50 handcrafted levels</span>
+      </article>
+      <article class="summary-card">
+        <strong>Play Style</strong>
+        <span>Offline and relaxing</span>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">A warm solitaire table that feels easy to return to.</h2>
+      <p class="section-intro">
+        Built for comfortable sessions, Cozy Manor Solitaire combines a clean card layout,
+        simple tap controls, and a gentle visual style that stays readable on both smaller
+        phones and large iPad screens.
+      </p>
+      <div class="features">
+        <article class="feature-card">
+          <h3>Classic rules, clear flow</h3>
+          <p>Draw from stock, move cards in alternating colors, build each suit to the foundation, and clear the tableau with smooth, familiar Klondike logic.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Handcrafted level journey</h3>
+          <p>Play through 50 designed levels with gradually increasing complexity, star tracking, and saved progress that stays on your device.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Gentle guidance</h3>
+          <p>Helpful hints, clear move prompts, and a calm layout make the game easy to follow without rushing the player.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Offline from start to finish</h3>
+          <p>No internet connection is required. Open the game, relax into a level, and enjoy a quiet card session whenever you like.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">App Store preview gallery</h2>
+      <p class="section-intro">
+        The assets below are prepared from the live game and sized for App Store submission:
+        iPhone 6.5-inch at 1242 × 2688 and iPad 13-inch at 2064 × 2752.
+      </p>
+      <div class="gallery">
+        <div class="gallery-row">
+          <article class="gallery-card">
+            <img src="appstore/iphone65/01-calm-solitaire-escape.png" alt="iPhone App Store screenshot 1">
+            <h4>iPhone 6.5-inch</h4>
+            <p>Calm, cozy presentation with a clear introduction to the game's offline solitaire experience.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="appstore/ipad13/01-relax-into-a-cozy-table.png" alt="iPad App Store screenshot 1">
+            <h4>iPad 13-inch</h4>
+            <p>A spacious iPad layout that highlights the game's warm table and easy-to-read interface.</p>
+          </article>
+        </div>
+        <div class="gallery-row">
+          <article class="gallery-card">
+            <img src="appstore/iphone65/02-50-levels-to-explore.png" alt="iPhone App Store screenshot 2">
+            <h4>Level journey</h4>
+            <p>The handcrafted progression path is designed for a steady, approachable challenge curve.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="appstore/ipad13/03-guided-moves-gentle-flow.png" alt="iPad App Store screenshot 3">
+            <h4>Guided play</h4>
+            <p>Helpful prompts and clearly separated play areas support calm decision-making at every turn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Cozy Manor Solitaire is a single-player offline card game designed for calm sessions on iPhone and iPad.
+      For privacy details, please review the <a href="privacy.html"><strong>Privacy Policy</strong></a>.
+    </footer>
+  </main>
+</body>
+</html>
